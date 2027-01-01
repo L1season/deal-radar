@@ -33,7 +33,7 @@ footer{text-align:center;color:#6e6e73;font-size:13px;padding:10px 16px 30px;lin
 <main><div class="card" id="gold"></div><div id="list"></div></main>
 <footer>信息来自公开渠道整理，未验证条目领取前请以官方页为准。<br>每日北京时间约 08:00 / 12:00 / 20:00 巡检更新。</footer>
 <script>
-const TABS=[["today","今天新商品"],["main","主要福利"],["expiring","即将到期"],["permanent","永久免费"],["claimed","已领取"],["fav","我的收藏"]];
+const TABS=[["today","今天新商品"],["main","主要福利"],["expiring","即将到期"],["permanent","永久免费"],["claimed","已领取"],["fav","我的收藏"],["sources","信息源"]];
 let tab="main",data=null;
 const marks=JSON.parse(localStorage.getItem("dealMarks")||"{}");
 function saveMarks(){localStorage.setItem("dealMarks",JSON.stringify(marks))}
@@ -42,7 +42,8 @@ function inTab(x){const today=new Date().toDateString();const pub=x.publishedAt?
  if(tab==="today")return pub===today;if(tab==="main")return !marks[x.url]?.claimed;
  if(tab==="expiring")return x.deadlineAt&&x.deadlineAt>Date.now()&&x.deadlineAt-Date.now()<7*864e5;
  if(tab==="permanent")return x.permanent;if(tab==="claimed")return marks[x.url]?.claimed;if(tab==="fav")return marks[x.url]?.fav;return true}
-function render(){document.getElementById("tabs").innerHTML=TABS.map(([k,n])=>'<button class="'+(tab===k?"on":"")+'" onclick="tab=\''+k+'\';render()">'+n+'</button>').join("");
+const SOURCES=[["LINUX DO 福利区","linux.do/c/welfare/36.rss","每日三次","社区福利帖，只读"],["线报酷公开源","new.xianbao.fun","每日三次","公开只读，免登录"],["X / Reddit / GitHub / V2EX","中英日三语关键词","每日三次","免费会员、API、服务器线索"],["Epic / Steam 官方","store.epicgames.com 等","周四后重点","免费游戏轮换"],["free-for-dev","github.com/ripienaar/free-for-dev","每周","真免费层清单"],["OpenRouter 免费模型","openrouter.ai/collections/free-models","每周","免费模型名单"],["金价源","wau.ngzz.cn / Kitco","每日","T+D、9999、国际、品牌、回收价"]];
+function render(){if(tab==="sources"){document.getElementById("tabs").innerHTML=TABS.map(([k,n])=>'<button class="'+(tab===k?"on":"")+'" onclick="tab=\''+k+'\';render()">'+n+'</button>').join("");document.getElementById("list").innerHTML=SOURCES.map(x=>'<div class="card"><div class="title">'+x[0]+'</div><div class="meta">'+x[1]+'<br>巡检：'+x[2]+' · '+x[3]+'</div></div>').join("")+'<div class="meta" style="text-align:center">严格权限：只读巡检，未经授权不登录、不支付、不下单、不提交个人信息。</div>';return}document.getElementById("tabs").innerHTML=TABS.map(([k,n])=>'<button class="'+(tab===k?"on":"")+'" onclick="tab=\''+k+'\';render()">'+n+'</button>').join("");
  const order={S:0,A:1,B:2,C:3};const items=data.deals.filter(inTab).sort((a,b)=>(order[a.grade]-order[b.grade])||((a.deadlineAt||9e15)-(b.deadlineAt||9e15)));
  document.getElementById("list").innerHTML=items.length?items.map(x=>{const urgent=x.deadlineAt&&x.deadlineAt-Date.now()<864e5&&x.deadlineAt>Date.now();const mk=marks[x.url]||{};
   return '<div class="card'+(urgent?" urgent":"")+'"><span class="grade '+x.grade+'">'+x.grade+'级</span><span class="tag">'+x.cat+'</span>'+(x.hot?" 🔥":"")+(urgent?' <span class="unv">24小时内到期</span>':"")
