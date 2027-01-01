@@ -1,5 +1,66 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>寻宝雷达 · 每日福利</title>
-<style>body{font-family:-apple-system,"PingFang SC",sans-serif;background:#f5f5f7;color:#1d1d1f;margin:0}header{position:sticky;top:0;backdrop-filter:blur(16px);background:rgba(255,255,255,.72);padding:14px 18px;border-bottom:1px solid #e5e5ea}h1{font-size:22px;margin:0}.sub{color:#6e6e73;font-size:13px}main{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}.grade{display:inline-block;font-weight:700;color:#fff;border-radius:8px;padding:1px 8px;margin-right:6px}.S{background:#ff3b30}.A{background:#ff9500}.B{background:#0071e3}.C{background:#8e8e93}.tag{color:#0071e3;font-size:13px}.meta{color:#6e6e73;font-size:14px;margin-top:6px}.unv{color:#ff3b30;font-weight:600}a{color:#0071e3;text-decoration:none}footer{text-align:center;color:#6e6e73;font-size:13px;padding:20px}.gold b{font-size:18px}</style></head>
-<body><header><h1>寻宝雷达</h1><div class="sub" id="upd"></div></header><main><div class="card gold" id="gold"></div><div id="list"></div></main>
-<footer>信息来自公开渠道整理，未验证条目领取前请以官方页为准。</footer>
-<script>fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{document.getElementById('upd').textContent='更新于 '+d.updatedAt+'（北京时间）· 每日 08:00/12:00/20:00 巡检';const g=d.gold;document.getElementById('gold').innerHTML='今日金价 <b>'+g.td+' 元/克</b>（黄金T+D）· 9999 '+g.au9999+' · 国际 $'+g.intl+'/盎司 · 品牌足金 '+g.brand+' · 回收 '+g.recycle+'<div class="meta">源站更新 '+g.asOf+'，仅供参考</div>';document.getElementById('list').innerHTML=d.deals.map(x=>'<div class="card"><span class="grade '+x.grade+'">'+x.grade+'</span><span class="tag">'+x.cat+'</span>'+(x.hot?' 🔥':'')+'<div style="font-size:17px;font-weight:600;margin-top:6px">'+x.title+'</div><div class="meta">资格：'+x.condition+(x.deadline?' · 截止：'+x.deadline:'')+' · 来源：'+x.source+(x.verified?' · 已验证':' · <span class="unv">未验证</span>')+'</div><div style="margin-top:8px"><a href="'+x.url+'" target="_blank" rel="noopener">官方/来源链接 →</a></div></div>').join('')})</script></body></html>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#1d1d1f;margin:0}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(18px);background:rgba(255,255,255,.75);padding:14px 18px 10px;border-bottom:1px solid #e5e5ea}
+h1{font-size:24px;margin:0;letter-spacing:-.5px}.sub{color:#6e6e73;font-size:13px;margin-top:2px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;max-width:820px;margin:auto}
+nav button{flex:none;border:0;background:#e9e9ee;color:#1d1d1f;border-radius:999px;padding:7px 14px;font-size:14px}
+nav button.on{background:#1d1d1f;color:#fff}
+main{max-width:820px;margin:auto;padding:10px 16px 30px}
+.card{background:#fff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 1px 5px rgba(0,0,0,.06)}
+.card.urgent{outline:2px solid #ff3b30}
+.grade{display:inline-block;font-weight:800;color:#fff;border-radius:8px;padding:1px 9px;margin-right:6px;font-size:13px}
+.S{background:#ff3b30}.A{background:#ff9500}.B{background:#0071e3}.C{background:#8e8e93}
+.tag{color:#0071e3;font-size:13px}.title{font-size:17px;font-weight:650;margin-top:7px;line-height:1.4}
+.meta{color:#6e6e73;font-size:14px;margin-top:6px;line-height:1.6}
+.price{margin-top:6px;font-size:15px}.price s{color:#8e8e93}.price b{color:#ff3b30}
+.risk{display:inline-block;background:#fff4e5;color:#b25e00;border-radius:999px;padding:2px 9px;font-size:12px;margin:4px 4px 0 0}
+.unv{color:#ff3b30;font-weight:700}.ver{color:#248a3d;font-weight:600}
+.cd{font-variant-numeric:tabular-nums;font-weight:600}
+.row{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+a.btn{background:#0071e3;color:#fff;border-radius:999px;padding:8px 16px;text-decoration:none;font-size:14px}
+button.mark{border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:7px 13px;font-size:14px}
+button.mark.on{background:#1d1d1f;color:#fff}
+.goldgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.goldgrid div{background:#f5f5f7;border-radius:14px;padding:10px}.goldgrid b{font-size:18px;display:block}
+.goldgrid span{color:#6e6e73;font-size:12px}
+.empty{color:#6e6e73;text-align:center;padding:36px 0}
+footer{text-align:center;color:#6e6e73;font-size:13px;padding:10px 16px 30px;line-height:1.7}
+@media(prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}header{background:rgba(28,28,30,.8);border-color:#38383a}.card{background:#1c1c1e}.goldgrid div{background:#2c2c2e}nav button{background:#2c2c2e;color:#f5f5f7}nav button.on{background:#f5f5f7;color:#000}button.mark{background:#1c1c1e;color:#f5f5f7;border-color:#48484a}}
+</style></head><body>
+<header><h1>寻宝雷达</h1><div class="sub" id="upd">加载中…</div></header>
+<nav id="tabs"></nav>
+<main><div class="card" id="gold"></div><div id="list"></div></main>
+<footer>信息来自公开渠道整理，未验证条目领取前请以官方页为准。<br>每日北京时间约 08:00 / 12:00 / 20:00 巡检更新。</footer>
+<script>
+const TABS=[["today","今天新商品"],["main","主要福利"],["expiring","即将到期"],["permanent","永久免费"],["claimed","已领取"],["fav","我的收藏"]];
+let tab="main",data=null;
+const marks=JSON.parse(localStorage.getItem("dealMarks")||"{}");
+function saveMarks(){localStorage.setItem("dealMarks",JSON.stringify(marks))}
+function cdText(x){if(!x.deadlineAt)return x.deadline||"长期/未注明";let s=Math.floor((x.deadlineAt-Date.now())/1000);if(s<0)return "已截止";let d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;return "剩 "+(d?d+"天 ":"")+h+"小时 "+m+"分 "+ss+"秒"}
+function inTab(x){const today=new Date().toDateString();const pub=x.publishedAt?new Date(x.publishedAt).toDateString():"";
+ if(tab==="today")return pub===today;if(tab==="main")return !marks[x.url]?.claimed;
+ if(tab==="expiring")return x.deadlineAt&&x.deadlineAt>Date.now()&&x.deadlineAt-Date.now()<7*864e5;
+ if(tab==="permanent")return x.permanent;if(tab==="claimed")return marks[x.url]?.claimed;if(tab==="fav")return marks[x.url]?.fav;return true}
+function render(){document.getElementById("tabs").innerHTML=TABS.map(([k,n])=>'<button class="'+(tab===k?"on":"")+'" onclick="tab=\''+k+'\';render()">'+n+'</button>').join("");
+ const order={S:0,A:1,B:2,C:3};const items=data.deals.filter(inTab).sort((a,b)=>(order[a.grade]-order[b.grade])||((a.deadlineAt||9e15)-(b.deadlineAt||9e15)));
+ document.getElementById("list").innerHTML=items.length?items.map(x=>{const urgent=x.deadlineAt&&x.deadlineAt-Date.now()<864e5&&x.deadlineAt>Date.now();const mk=marks[x.url]||{};
+  return '<div class="card'+(urgent?" urgent":"")+'"><span class="grade '+x.grade+'">'+x.grade+'级</span><span class="tag">'+x.cat+'</span>'+(x.hot?" 🔥":"")+(urgent?' <span class="unv">24小时内到期</span>':"")
+  +'<div class="title">'+x.title+'</div>'
+  +'<div class="price">'+(x.originalPrice?'<s>'+x.originalPrice+'</s> → ':"原价未核实 → ")+'<b>'+(x.currentPrice||"免费")+'</b></div>'
+  +'<div class="meta">资格要求：'+(x.condition||"见官方页")+'<br>截止：<span class="cd" data-cd="'+(x.deadlineAt||"")+'">'+cdText(x)+'</span><br>来源：'+x.source+' · '+(x.verified?'<span class="ver">已验证官方页</span>':'<span class="unv">未验证</span>')+'</div>'
+  +((x.risks||[]).map(r=>'<span class="risk">⚠ '+r+'</span>').join(""))
+  +'<div class="row"><a class="btn" href="'+x.url+'" target="_blank" rel="noopener">'+(x.verified?"官方链接":"来源链接")+' →</a>'
+  +'<button class="mark'+(mk.fav?" on":"")+'" onclick="toggle(\''+x.url+'\',\'fav\')">'+(mk.fav?"已收藏":"收藏")+'</button>'
+  +'<button class="mark'+(mk.claimed?" on":"")+'" onclick="toggle(\''+x.url+'\',\'claimed\')">'+(mk.claimed?"已领取":"标记已领取")+'</button></div></div>'}).join("")
+ :'<div class="empty">这个板块暂时没有条目</div>'}
+function toggle(u,k){marks[u]=marks[u]||{};marks[u][k]=!marks[u][k];saveMarks();render()}
+setInterval(()=>{document.querySelectorAll("[data-cd]").forEach(el=>{if(el.dataset.cd)el.textContent=cdText({deadlineAt:+el.dataset.cd})})},1000);
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{data=d;
+ document.getElementById("upd").textContent="更新于 "+d.updatedAt+"（北京时间）· 八大类福利 + 每日金价";
+ const g=d.gold;document.getElementById("gold").innerHTML='<b style="font-size:17px">今日金价</b><div class="goldgrid">'
+ +'<div><span>黄金 T+D 元/克</span><b>'+g.td+'</b></div><div><span>黄金 9999 元/克</span><b>'+g.au9999+'</b></div>'
+ +'<div><span>国际金价 美元/盎司</span><b>'+g.intl+'</b></div><div><span>品牌足金 元/克</span><b>'+g.brand+'</b></div>'
+ +'<div><span>回收价 元/克</span><b>'+g.recycle+'</b></div></div><div class="meta">源站更新 '+g.asOf+'，仅供参考，不构成投资建议</div>';
+ render()});
+</script></body></html>
